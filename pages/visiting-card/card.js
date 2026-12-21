@@ -46,7 +46,7 @@ function start(c){
  $('call').href='tel:+'+number;
  decorate($('email'),'email',c.email);
  $('email').href='mailto:'+c.email;
- decorate($('chat'),'chat',c.popup.chat+' on WhatsApp');
+ decorate($('chat'),'chat',"WhatsApp · "+c.popup.chat);
  $('chat').href=wa(c.message);
  for(const link of c.links.filter(x=>dest(x.url))){
   const a=document.createElement('a');a.textContent=link.name+' ↗';a.href=dest(link.url);$('links').append(a);
@@ -123,4 +123,4 @@ function start(c){
   $('welcome').hidden=false;setTimeout(hide,9500);
  },p.delay||4500);
 }
-fetch(base+'card.json',{cache:'no-store'}).then(r=>r.json()).then(start).catch(()=>toast('Could not load the catalogue. Please refresh.'));
+fetch(base+'card.json',{cache:'no-store'}).then(r=>r.json()).then(launch).catch(()=>toast('Could not load the catalogue. Please refresh.'));

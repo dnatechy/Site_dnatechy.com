@@ -83,20 +83,34 @@
       "url": "https://tools.dnatechy.com/"
     },
     {
-      "name": "Instagram",
-      "url": ""
+      "name": "Instagram @dnatechy",
+      "url": "https://instagram.com/dnatechy"
     },
     {
-      "name": "Facebook",
-      "url": ""
+      "name": "Facebook @dnatechy",
+      "url": "https://facebook.com/dnatechy"
     },
     {
-      "name": "LinkedIn",
-      "url": ""
+      "name": "LinkedIn @dnatechy",
+      "url": "https://www.linkedin.com/company/dnatechy"
     },
     {
-      "name": "YouTube",
-      "url": ""
+      "name": "YouTube @dnatechy",
+      "url": "https://www.youtube.com/@dnatechy"
+    }
+  ],
+  "videos": [
+    {
+      "default": "",
+      "ta": "",
+      "hi": "",
+      "en": ""
+    },
+    {
+      "default": "",
+      "ta": "",
+      "hi": "",
+      "en": ""
     }
   ]
 }
