@@ -1,7 +1,7 @@
 function upgrade(c,lang,dlg,row){
  const ta=lang==='ta',logo=base+'assets/logo.webp';
  const img=new Image();img.src=logo;img.alt='';document.querySelector('.identity svg').replaceWith(img);
- $('share').before($('language'));$('language').textContent='◎ '+row[1]+(lang==='en'&&row[0]!=='en'?' · EN':'')+' ⌄';
+ $('share').before($('language'));$('language').textContent='◎ '+row[1]+(row[0]!==lang?' · '+lang.toUpperCase():'')+' ⌄';
  $('topics').replaceWith($('rail'));
  $('rail').before(document.querySelector('.row'));
  $('explore').textContent=ta?'எங்கள் சேவைகள்':'Explore solutions';

@@ -1,7 +1,7 @@
 async function launch(c){
- const list=await (await fetch(base+'languages.json',{cache:'no-store'})).json();
+ const list=await (await fetch(base+'languages.json?v=11',{cache:'no-store'})).json();
  const url=new URL(location.href),requested=url.searchParams.get('lang');
- const row=list.find(r=>r[0]===requested)||list[0],mother=row[0],lang=url.searchParams.get("read")==="en"?"en":mother,t=Object.assign([...list.find(r=>r[0]==='en')],list.find(r=>r[0]===lang));
+ const row=list.find(r=>r[0]===requested)||list.find(r=>r[0]==='ta'),mother=row[0],lang=list.find(r=>r[0]===url.searchParams.get('read'))?.[0]||'en',t=Object.assign([...list.find(r=>r[0]==='en')],list.find(r=>r[0]===lang));
  document.documentElement.lang=lang;
  const dlg=document.createElement('dialog');
  dlg.innerHTML='<b>வணக்கம் · नमस्ते · Welcome</b><h2>Choose your mother tongue</h2><p>We respect every mother tongue in India.</p><select aria-label="Language"></select><button class="pill">Continue →</button>';
@@ -9,11 +9,16 @@ async function launch(c){
  const sel=dlg.querySelector('select');
  list.forEach(r=>sel.add(new Option(r[1]+' · '+r[0],r[0])));
  sel.value=mother;
- const choice=document.createElement('label');
- choice.innerHTML='<input type="checkbox"> Read in English';
- choice.firstChild.checked=url.searchParams.get('read')==='en';
- sel.after(choice);
- function set(l){url.searchParams.set('lang',l);if(choice.firstChild.checked)url.searchParams.set('read','en');else url.searchParams.delete('read');history.replaceState(null,'',url);dlg.close();if(l!==mother||(choice.firstChild.checked?"en":l)!==lang)location.reload();else invite()}
+ const choice=sel.cloneNode(true);
+ choice.value=lang;
+ choice.setAttribute('aria-label','Content language');
+ sel.before('Mother tongue · Videos');
+ sel.after('Content language',choice);
+ function set(l){
+ url.searchParams.set('lang',l);url.searchParams.set('read',choice.value);
+ history.replaceState(null,'',url);dlg.close();
+ if(l!==mother||choice.value!==lang)location.reload();else invite()
+ }
  dlg.querySelector('button').onclick=()=>set(sel.value);
  dlg.oncancel=e=>{e.preventDefault();set(mother)};
  if(!requested||requested!==mother)dlg.showModal();
@@ -21,7 +26,7 @@ async function launch(c){
  v.innerHTML='<div class="vtop"><button id="language"></button><span id="position"></span><button id="back" aria-label="Previous video">←</button><button id="forward" aria-label="Next video">→</button></div><div id="stage"></div><div id="topics"></div>';
  $('show').before(v);
  $('language').textContent='◎  '+t[1]+' ⌄';$('language').onclick=()=>dlg.showModal();
- c.shareLink=new URL(c.shareLink).origin+'/visiting-card?lang='+mother+(choice.firstChild.checked?'&read=en':'');
+ c.shareLink=new URL(c.shareLink).origin+'/visiting-card?lang='+mother+'&read='+lang;
  const items=c.videos;
  let k=0,clock;
  const stop=()=>{clearInterval(clock);window.speechSynthesis?.cancel()};
@@ -40,14 +45,14 @@ async function launch(c){
    const film=document.createElement('video');film.src=link.startsWith('https://')?link:base+link;film.controls=true;film.playsInline=true;stage.append(film);return;
   }
   stage.innerHTML='<div id="story"><div><small>DnA Techy Solutions</small><h2 id="greet"></h2><p id="storyline"></p><button id="watch" aria-label="Play introduction">▶</button></div><img alt=""></div>';
-  const frames=[[t[2],t[3],0],...c.slides.map((s,i)=>[t[7+i]||s.category,s.description,i])];
+  const frames=[[row[2],row[3],0],...c.slides.map((s,i)=>[t[7+i]||s.category,s.description,i])];
   let j=k%frames.length;
   function show(read){
    const [title,line,i]=frames[j];$('greet').textContent=title;$('storyline').textContent=line;
    const img=stage.querySelector('img');img.src=base+c.slides[i].image;
    if(!motion.matches)img.animate([{opacity:0,transform:'translateX(25px)'},{opacity:1}],{duration:700});
    if(read&&window.speechSynthesis){
-    const voice=speechSynthesis.getVoices().find(x=>x.lang.split('-')[0]===lang);
+    const voice=speechSynthesis.getVoices().find(x=>x.lang.split('-')[0]===mother);
     if(voice){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(title+'. '+line);u.voice=voice;u.lang=voice.lang;speechSynthesis.speak(u)}
    }
   }
