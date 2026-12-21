@@ -95,3 +95,7 @@ aside{right:4vw;bottom:12px}
 }
 @media(max-width:420px){.identity strong{display:block;max-width:130px}.identity small{display:none}#save svg{display:none}#save{padding:10px}#count{display:none}.row h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#controls{z-index:3}
+#save{white-space:nowrap}
+@media(max-width:460px){.contact{display:grid;grid-template-columns:1fr;gap:2px}.contact a:not(#chat){min-height:37px}.contact{padding-bottom:8px}#share{min-width:30px}}
+@media(max-width:760px){#show{background:radial-gradient(ellipse 95% 58% at 80% 73%,var(--deep),transparent 97%),#081c2a}}
