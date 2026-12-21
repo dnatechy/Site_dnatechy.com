@@ -24,6 +24,7 @@ function upgrade(c,lang,dlg,row){
  box.querySelector('p').textContent=ta?'பின்னர் எளிதாகத் தொடர்புகொள்ள, கீழே அழுத்தி .vcf கோப்பைத் திறக்கவும். Add Contact அல்லது Import தேர்வு செய்து சேமிக்கவும்.':lang==='hi'?'डाउनलोड की गई .vcf फ़ाइल खोलें और Add Contact या Import चुनें।':'We recommend saving our number. Open the downloaded .vcf file and choose Add Contact or Import.';
  box.querySelector('button').textContent=ta?'பிறகு':'Later';
  box.querySelector('button').onclick=()=>box.close();
+ const banner=document.createElement("a");banner.href=location.origin+base+"assets/calling-card.webp";banner.download="DnA-Calling-Card.webp";banner.textContent=ta?"↓ அழைப்புப் படம்":"↓ Download calling card";buttonsPlace(banner);function buttonsPlace(el){box.querySelector("button").before(el)};c.websites.push(banner.href);
  const buttons=[$('save'),box.querySelector('a')];
  buttons[1].textContent='↓ '+c.save+' · VCF';
  function update(pic){
