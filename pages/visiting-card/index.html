@@ -1,21 +1,24 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f5f1">
-<title>Digital visiting card</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fafaf7"><title>DnA Techy Solutions | Products & contact</title>
 <link rel="canonical" href="https://dnatechy.com/visiting-card">
-<link rel="stylesheet" href="/pages/visiting-card/card.css?v=2">
-<script defer src="/pages/visiting-card/card.js?v=2"></script></head>
-<body>
-<main>
-<section><header><svg viewBox="0 0 60 32" aria-hidden="true"><path fill="none" stroke="var(--accent)" stroke-width="6" d="M30 16C-4 -28 -4 60 30 16S64 60 30 16"/></svg><strong id="label">DIGITAL CARD</strong></header><div class="content"><h1 id="brand">DnA Techy Solutions</h1><b id="tag"></b><p id="desc"></p></div>
-<svg class="wave" viewBox="0 0 520 190" aria-hidden="true"><defs><linearGradient id="silk"><stop stop-color="#ffd294"/><stop offset=".45" stop-color="var(--accent)"/><stop offset="1" stop-color="#ff5a39"/></linearGradient></defs><g stroke="url(#silk)" fill="none" stroke-width="1.4"><path d="M-10 30 C175 330 250 -180 535 90"/><path d="M-10 33 C175 321 250 -168 535 88"/><path d="M-10 36 C175 312 250 -156 535 86"/><path d="M-10 39 C175 303 250 -144 535 84"/><path d="M-10 42 C175 294 250 -132 535 82"/><path d="M-10 45 C175 285 250 -120 535 80"/><path d="M-10 48 C175 276 250 -108 535 78"/><path d="M-10 51 C175 267 250 -96 535 76"/><path d="M-10 54 C175 258 250 -84 535 74"/><path d="M-10 57 C175 249 250 -72 535 72"/><path d="M-10 60 C175 240 250 -60 535 70"/><path d="M-10 63 C175 231 250 -48 535 68"/><path d="M-10 66 C175 222 250 -36 535 66"/><path d="M-10 69 C175 213 250 -24 535 64"/><path d="M-10 72 C175 204 250 -12 535 62"/><path d="M-10 75 C175 195 250 0 535 60"/><path d="M-10 78 C175 186 250 12 535 58"/><path d="M-10 81 C175 177 250 24 535 56"/><path d="M-10 84 C175 168 250 36 535 54"/><path d="M-10 87 C175 159 250 48 535 52"/><path d="M-10 90 C175 150 250 60 535 50"/><path d="M-10 93 C175 141 250 72 535 48"/><path d="M-10 96 C175 132 250 84 535 46"/><path d="M-10 99 C175 123 250 96 535 44"/><path d="M-10 102 C175 114 250 108 535 42"/><path d="M-10 105 C175 105 250 120 535 40"/><path d="M-10 108 C175 96 250 132 535 38"/><path d="M-10 111 C175 87 250 144 535 36"/><path d="M-10 114 C175 78 250 156 535 34"/><path d="M-10 117 C175 69 250 168 535 32"/><path d="M-10 120 C175 60 250 180 535 30"/><path d="M-10 123 C175 51 250 192 535 28"/><path d="M-10 126 C175 42 250 204 535 26"/><path d="M-10 129 C175 33 250 216 535 24"/><path d="M-10 132 C175 24 250 228 535 22"/><path d="M-10 135 C175 15 250 240 535 20"/></g></svg></section><aside><div class="row"><h2 id="connect">Connect</h2><button id="share" hidden></button></div>
-<div id="actions"></div><h3 id="explore">Explore</h3><nav id="links"></nav></aside>
-<noscript>Please enable JavaScript to load the contact links.</noscript>
-<p id="notice" role="status"></p>
-</main>
-<dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button>
-<div class="bubble" aria-hidden="true">•••</div><h2 id="title"></h2><p id="intro"></p>
-<div id="options"></div><button id="later"></button><small id="hint" role="status"></small>
-</dialog></body></html>
+<link rel="preload" as="fetch" href="/pages/visiting-card/card.json" crossorigin>
+<link rel="stylesheet" href="/pages/visiting-card/card.css?v=4">
+<script defer src="/pages/visiting-card/card.js?v=4"></script></head>
+<body><main>
+<header><div class="identity"><svg width="50" height="32" viewBox="0 0 60 32" aria-hidden="true"><path fill="none" stroke="#f56a27" stroke-width="6" d="M30 16C-4 -28 -4 60 30 16S64 60 30 16"/></svg>
+<div><strong id="brand">DnA Techy Solutions</strong><small id="tagline">AI in our DNA</small></div></div>
+<button id="share" aria-label="Share card"></button><a id="save" class="pill"></a></header>
+<section id="show" aria-label="Featured products" aria-roledescription="carousel">
+<a id="poster"><div class="copy"><div id="label"></div><h1 id="headline"></h1><p id="desc"></p><span class="pill" id="cta"></span></div><img id="art" alt="" fetchpriority="high" width="620" height="460"></a>
+<div id="controls"><button id="prev" aria-label="Previous slide">←</button><div id="dots"></div><button id="next" aria-label="Next slide">→</button><button id="pause"></button><span id="count"></span></div>
+</section>
+<section class="contact"><h2 id="connect"></h2><a id="chat"></a><a id="call"></a><a id="email"></a></section>
+<div class="row"><h2 id="explore"></h2><div><button id="left" aria-label="Scroll products left">←</button> <button id="right" aria-label="Scroll products right">→</button></div></div>
+<nav id="rail" aria-label="Solutions"></nav>
+<footer id="links"></footer>
+<aside id="welcome" hidden><button id="close" aria-label="Dismiss">×</button><b id="title"></b><p id="intro"></p><a id="hi"></a><a id="channel"></a></aside>
+<noscript>Enable JavaScript to view the product catalogue.</noscript>
+<div role="status" id="notice"></div>
+</main></body></html>

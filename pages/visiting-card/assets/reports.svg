@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 460" font-family="Arial,sans-serif" fill="#142336"><defs>
+<linearGradient id="body" x2=".2" y2="1"><stop stop-color="#556273"/><stop offset=".28" stop-color="#303d4c"/><stop offset=".65" stop-color="#1a222e"/><stop offset="1" stop-color="#070c14"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#141f2c"/><stop offset=".06" stop-color="#3e4b5c"/><stop offset=".15" stop-color="#212d3c"/><stop offset=".86" stop-color="#101a29"/><stop offset=".97" stop-color="#2b3541"/><stop offset="1" stop-color="#080e16"/></linearGradient>
+<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".86" stop-color="#f3f6f9"/><stop offset="1" stop-color="#a9b8be"/></linearGradient>
+<filter id="s" x="-60%" y="-60%" width="230%" height="240%"><feDropShadow dx="5" dy="16" stdDeviation="12" flood-color="#081934" flood-opacity=".32"/></filter></defs><g transform="translate(45 46) rotate(-6 270 180)" filter="url(#s)">
+<rect width="522" height="364" rx="27" fill="url(#edge)" stroke="#677284" stroke-width="3"/>
+<rect x="12" y="12" width="498" height="333" rx="18" fill="#f3f5fa"/>
+<circle cx="40" cy="40" r="7" fill="#3464d7"/><circle cx="62" cy="40" r="7" fill="#9fb0c5"/><circle cx="84" cy="40" r="7" fill="#cad3df"/>
+<text x="34" y="91" font-size="25" font-weight="bold">Revenue overview</text>
+<rect x="32" y="110" width="456" height="211" rx="18" fill="#fff"/><text x="56" y="160" font-size="31" font-weight="bold">₹ 2,85,400</text><text x="370" y="158" fill="#00865c" font-size="20">+ 18.6%</text>
+<rect x="58" y="262" width="25" height="38" fill="#3464d7" opacity="0.24" rx="6"/><rect x="96" y="244" width="25" height="56" fill="#3464d7" opacity="0.29" rx="6"/><rect x="134" y="254" width="25" height="46" fill="#3464d7" opacity="0.33999999999999997" rx="6"/><rect x="172" y="224" width="25" height="76" fill="#3464d7" opacity="0.39" rx="6"/><rect x="210" y="251" width="25" height="49" fill="#3464d7" opacity="0.44" rx="6"/><rect x="248" y="220" width="25" height="80" fill="#3464d7" opacity="0.49" rx="6"/><rect x="286" y="206" width="25" height="94" fill="#3464d7" opacity="0.54" rx="6"/><rect x="324" y="234" width="25" height="66" fill="#3464d7" opacity="0.5900000000000001" rx="6"/><rect x="362" y="197" width="25" height="103" fill="#3464d7" opacity="0.64" rx="6"/><rect x="400" y="208" width="25" height="92" fill="#3464d7" opacity="0.69" rx="6"/><rect x="438" y="180" width="25" height="120" fill="#3464d7" opacity="1" rx="6"/>
+</g></svg>

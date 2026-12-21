@@ -1,16 +1,19 @@
-# Digital visiting card
+# DnA Techy showcase
 
-QR destination https://dnatechy.com/visiting-card
+QR URL https://dnatechy.com/visiting-card
+Alternate URL https://dnatechy.com/visiting
 
-Edit card.json on Public. Use UTF-8, double quotes and no trailing commas. All values are public. Never add tokens or passwords.
+## Change details
 
-- brand, tagline, eyebrow, description and accent control the header.
-- phone and whatsapp take country code plus digits without spaces. Leave blank for a non-contacting preview. numberLabel is only the preview mask.
-- message pre-fills the chat. The customer presses Send. channel takes the separate official WhatsApp Channel HTTPS invite. Joining requires an action in WhatsApp.
-- popup.enabled controls the welcome dialog. Edit popup labels and text together.
-- links controls order, HTTPS destinations, icon initials and colors. Empty URLs show preview buttons. Remove an entry to hide it.
-- shareLink sets the shared URL and vCard URL. Save contact uses phone.
+Edit card.json. Keep it valid UTF-8 JSON. This file is public. Do not put credentials here. Use +91 followed by ten digits for phone, country code and digits for whatsapp. The vCard includes the brand, email, phone and shareLink. Fill channel and links with HTTPS URLs. Leave unknown URLs empty to hide the links. The welcome message appears once per tab. Set popup.enabled to false to disable.
 
-After committing to Public run ~/bin/deploy-dnatechy-com in cPanel. Refresh on mobile. Test both clean paths, close, chat, channel, phone, contact export, share and social destinations before printing. Revert the commit and redeploy to roll back.
+## Add a banner
 
-The host public_html/.htaccess routes /visiting-card and /visiting to pages/visiting-card/index.html before WordPress. Keep the rule when migrating. CSS, JS and JSON use absolute paths. Markdown stays in Git.
+1. Put the poster in assets with a new filename like bakery.webp. Use a small WebP, JPG or PNG. The included SVG graphics are illustrations, and sales numbers are examples.
+2. Copy one slides entry. Change image to assets/bakery.webp, category to the short tile name, and url to a full HTTPS address or whatsapp: followed by the enquiry. Keep title and cta meaningful for screen readers.
+3. Set fullPoster to true for artwork with text already printed on it. Default artwork sits beside the title, description and cta. Themes are mint, peach, blue, lilac and gold. The interval is milliseconds. Both sliders use the same ordered array.
+4. Reload the page. Check the destination on mobile and desktop before printing.
+
+## Hosting
+
+Public branch deploys via ~/bin/deploy-dnatechy-com. Live path /home/dnatechy/public_html/pages/visiting-card. Shortcut /home/dnatechy/dnatechy.com/pages/visiting-card points to that directory. Editing live files affects production immediately. Direct edits do not update Git. Preserve local changes in Public before the next deploy. The existing deploy guard stops for manual changes or collisions. Back up edits and reconcile with the last managed version before redeploying. Do not run sync-dnatechy-com for this page. The route is in public_html/.htaccess before WordPress. Markdown stays in Git.

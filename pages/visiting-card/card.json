@@ -1,67 +1,102 @@
 {
   "brand": "DnA Techy Solutions",
   "tagline": "AI in our DNA",
-  "eyebrow": "DATA & AUTOMATION",
-  "description": "We build custom apps, billing software and automations for everyday business tasks.",
-  "accent": "#ff8448",
-  "phone": "",
-  "whatsapp": "",
+  "phone": "+918667496074",
+  "whatsapp": "918667496074",
   "message": "Hi",
+  "email": "dnatechy@gmail.com",
   "channel": "",
+  "shareLink": "https://dnatechy.com/visiting-card",
   "popup": {
     "enabled": true,
-    "title": "Let’s connect on WhatsApp",
-    "text": "Join our channel for updates, or say hi to our team.",
-    "chat": "Say hi on WhatsApp",
+    "title": "Let’s chat on WhatsApp",
+    "text": "Tell us what you need for your business.",
+    "chat": "Say hi",
     "join": "Join our channel",
-    "later": "Explore the card"
+    "delay": 5200
   },
-  "preview": "Demo only · Contact details coming soon",
-  "call": "Call us",
   "save": "Save contact",
-  "share": "Share card",
-  "copied": "Card link copied",
-  "links": [
+  "call": "Call us",
+  "share": "Share",
+  "connect": "Get in touch",
+  "explore": "Explore solutions",
+  "interval": 9000,
+  "slides": [
     {
-      "name": "Explore free tools",
-      "url": "https://tools.dnatechy.com/",
-      "icon": "↗",
-      "color": "#6354cf"
+      "label": "KALLAH BILL",
+      "category": "Pocket printer + billing app",
+      "title": "Bill anywhere.\nPrint in seconds.",
+      "description": "Create a bill on your Android phone and hand over a printed receipt, even when the internet drops.",
+      "cta": "Ask about the combo",
+      "image": "assets/combo.svg",
+      "theme": "mint",
+      "url": "whatsapp:Hi, I'd like to know the price and details of the KALLAH printer + billing app combo."
     },
     {
+      "label": "KALLAH POS",
+      "category": "Retail & cafés",
+      "title": "From checkout\nto closing time.",
+      "description": "Ring up orders, follow stock levels and review daily sales in one place.",
+      "cta": "Explore KALLAH",
+      "image": "assets/pos.svg",
+      "theme": "peach",
+      "url": "whatsapp:Hi, I would like a KALLAH POS demo for my shop."
+    },
+    {
+      "label": "BUSINESS INTELLIGENCE",
+      "category": "Sales dashboards",
+      "title": "Your numbers.\nOne clear view.",
+      "description": "Compare sales, track trends and spot your busiest days with a dashboard built around your business.",
+      "cta": "Discuss a dashboard",
+      "image": "assets/reports.svg",
+      "theme": "blue",
+      "url": "whatsapp:Hi, I am interested in a custom sales dashboard."
+    },
+    {
+      "label": "WORKFLOW AUTOMATION",
+      "category": "Custom software",
+      "title": "Less retyping.\nMore time.",
+      "description": "Turn repeated spreadsheet work into a flow that collects orders, updates records and prepares reports.",
+      "cta": "Plan my workflow",
+      "image": "assets/flow.svg",
+      "theme": "lilac",
+      "url": "whatsapp:Hi, I want to automate a business process."
+    },
+    {
+      "label": "DNA TECHY TOOLS",
+      "category": "Free online tools",
+      "title": "Everyday tools.\nOne click away.",
+      "description": "Convert files, resize images and finish everyday tasks straight from your browser.",
+      "cta": "Open free tools",
+      "image": "assets/tools.svg",
+      "theme": "gold",
+      "url": "https://tools.dnatechy.com/"
+    }
+  ],
+  "links": [
+    {
       "name": "Website",
-      "url": "https://dnatechy.com/",
-      "icon": "◎",
-      "color": "#195988"
+      "url": "https://dnatechy.com/"
+    },
+    {
+      "name": "Free tools",
+      "url": "https://tools.dnatechy.com/"
     },
     {
       "name": "Instagram",
-      "url": "",
-      "icon": "IG",
-      "color": "#c33779"
+      "url": ""
     },
     {
       "name": "Facebook",
-      "url": "",
-      "icon": "f",
-      "color": "#2065cd"
+      "url": ""
     },
     {
       "name": "LinkedIn",
-      "url": "",
-      "icon": "in",
-      "color": "#12689b"
+      "url": ""
     },
     {
       "name": "YouTube",
-      "url": "",
-      "icon": "▶",
-      "color": "#dc3333"
+      "url": ""
     }
-  ],
-  "demoLabel": "Preview",
-  "numberLabel": "+91 XXXXX XXXXX",
-  "shareLink": "https://dnatechy.com/visiting-card",
-  "connect": "Let’s connect",
-  "explore": "Explore & follow"
+  ]
 }

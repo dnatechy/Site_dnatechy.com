@@ -1,7 +1,3 @@
-# Visiting card maintenance
+# Visiting card
 
-Keep this page standalone in pages/visiting-card. Use index.html, card.css, card.js and card.json. Keep business copy, contact details, destinations and popup settings in JSON. Never publish unverified phone numbers or invented account URLs. Preserve preview behavior for blank values.
-
-Keep the QR URL stable. No frameworks, third-party tracking, external fonts or build step. Use textContent and validated HTTPS destinations. Preserve keyboard dismissal, reduced motion and responsive layout. Separate chat from Channel follow. Never auto-send.
-
-Limit commits to this directory on Public. Keep homepage, WordPress, dnatechy.in and other branches untouched. Follow README.md for deployment. Check JSON syntax, both routes, assets, mobile preview and homepage after changes.
+Keep both QR routes stable and maintain the standalone HTML, CSS, JS and JSON under pages/visiting-card. Keep assets local. Use JSON for product copy, links and contact details. Never show a preview badge, publish fake social accounts or label example revenue as real. Preserve explicit send, contact import confirmation, keyboard controls, touch, pause and reduced motion. Do not auto-send or auto-save. Check for direct hosting edits before deployment. Avoid unrelated changes to other branches, WordPress or dnatechy.in. Verify homepage, both QR routes, artwork, slide destinations and phone widths. See README.md.
