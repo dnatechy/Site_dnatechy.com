@@ -277,7 +277,7 @@ export default function App() {
       a.download = 'DnA-Techy.vcf';
       document.body.appendChild(a);
       a.click();
-      if (!navigator.sendBeacon?.("/pages/visiting-card/count.php","vcard")) void fetch("/pages/visiting-card/count.php",{method:"POST",body:"vcard",keepalive:true}).catch(()=>{});
+      void fetch("/pages/visiting-card/count.php",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"vcard",keepalive:true}).catch(()=>{});
       a.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 1500);
       setSaveModalOpen(false);
