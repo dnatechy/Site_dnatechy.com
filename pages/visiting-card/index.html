@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f5f1">
+<title>Digital visiting card</title>
+<link rel="canonical" href="https://dnatechy.com/visiting-card">
+<link rel="stylesheet" href="/pages/visiting-card/card.css">
+<script defer src="/pages/visiting-card/card.js"></script></head>
+<body>
+<main>
+<header><strong id="label">DIGITAL CARD</strong><button id="share" hidden></button></header>
+<section>
+<svg viewBox="0 0 360 158" aria-hidden="true">
+<defs><linearGradient id="r" x2="1" y2=".4"><stop stop-color="#ffac60"/><stop offset=".55" stop-color="var(--accent)"/><stop offset="1" stop-color="#ff5943"/></linearGradient></defs>
+<g fill="none" stroke-linecap="round">
+<path id="curve" d="M-12 134 C75 139 97 18 153 42 S209 147 264 109 S315 14 385 27" stroke="url(#r)" stroke-width="28"/>
+<use href="#curve" stroke="#fff8df" stroke-width="3" stroke-dasharray="42 560"/>
+<path d="M229 26v24m-12-12h24M86 106v12m-6-6h12" stroke="white" stroke-width="3"/>
+</g></svg>
+<div class="content"><h1 id="brand">DnA Techy Solutions</h1><b id="tag"></b><p id="desc"></p></div>
+</section>
+<div id="actions"></div><nav id="links"></nav>
+<noscript>Please enable JavaScript to load the contact links.</noscript>
+<p id="notice" role="status"></p>
+</main>
+<dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button>
+<div class="bubble" aria-hidden="true">•••</div><h2 id="title"></h2><p id="intro"></p>
+<div id="options"></div><button id="later"></button><small id="hint" role="status"></small>
+</dialog></body></html>

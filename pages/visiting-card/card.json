@@ -1,0 +1,65 @@
+{
+  "brand": "DnA Techy Solutions",
+  "tagline": "AI in our DNA",
+  "eyebrow": "DATA & AUTOMATION",
+  "description": "We build custom apps, billing software and automations for everyday business tasks.",
+  "accent": "#ff8448",
+  "phone": "",
+  "whatsapp": "",
+  "message": "Hi",
+  "channel": "",
+  "popup": {
+    "enabled": true,
+    "title": "Let’s connect on WhatsApp",
+    "text": "Join our channel for updates, or say hi to our team.",
+    "chat": "Say hi on WhatsApp",
+    "join": "Join our channel",
+    "later": "Explore the card"
+  },
+  "preview": "Demo only · Contact details coming soon",
+  "call": "Call us",
+  "save": "Save contact",
+  "share": "Share card",
+  "copied": "Card link copied",
+  "links": [
+    {
+      "name": "Explore free tools",
+      "url": "https://tools.dnatechy.com/",
+      "icon": "↗",
+      "color": "#6354cf"
+    },
+    {
+      "name": "Website",
+      "url": "https://dnatechy.com/",
+      "icon": "◎",
+      "color": "#195988"
+    },
+    {
+      "name": "Instagram",
+      "url": "",
+      "icon": "IG",
+      "color": "#c33779"
+    },
+    {
+      "name": "Facebook",
+      "url": "",
+      "icon": "f",
+      "color": "#2065cd"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "",
+      "icon": "in",
+      "color": "#12689b"
+    },
+    {
+      "name": "YouTube",
+      "url": "",
+      "icon": "▶",
+      "color": "#dc3333"
+    }
+  ],
+  "demoLabel": "Preview",
+  "numberLabel": "+91 XXXXX XXXXX",
+  "shareLink": "https://dnatechy.com/visiting-card"
+}
