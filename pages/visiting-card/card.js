@@ -15,7 +15,7 @@ function render(c){
   document.title=c.brand;
   document.documentElement.style.setProperty("--accent",c.accent);
   const p=c.popup;
-  for(const [id,text] of Object.entries({brand:c.brand,tag:c.tagline,label:c.eyebrow,desc:c.description,title:p.title,intro:p.text,later:p.later,share:c.share}))
+  for(const [id,text] of Object.entries({connect:c.connect||"Connect",explore:c.explore||"Explore",brand:c.brand,tag:c.tagline,label:c.eyebrow,desc:c.description,title:p.title,intro:p.text,later:p.later,share:c.share}))
     by(id).textContent=text;
   function add(id,label,url,fn,icon,color){
     const el=document.createElement(url?"a":"button");
