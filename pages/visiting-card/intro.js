@@ -16,7 +16,7 @@ async function launch(c){
  function set(l){url.searchParams.set('lang',l);if(choice.firstChild.checked)url.searchParams.set('read','en');else url.searchParams.delete('read');history.replaceState(null,'',url);dlg.close();if(l!==mother||(choice.firstChild.checked?"en":l)!==lang)location.reload();else invite()}
  dlg.querySelector('button').onclick=()=>set(sel.value);
  dlg.oncancel=e=>{e.preventDefault();set(mother)};
- if(!requested||requested!==lang)dlg.showModal();
+ if(!requested||requested!==mother)dlg.showModal();
  const v=document.createElement('section');v.id='cinema';
  v.innerHTML='<div class="vtop"><button id="language"></button><span id="position"></span><button id="back" aria-label="Previous video">←</button><button id="forward" aria-label="Next video">→</button></div><div id="stage"></div><div id="topics"></div>';
  $('show').before(v);
