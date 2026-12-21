@@ -30,7 +30,8 @@
       "cta": "Ask about the combo",
       "image": "assets/combo.svg",
       "theme": "mint",
-      "url": "whatsapp:Hi, I'd like to know the price and details of the KALLAH printer + billing app combo."
+      "url": "whatsapp:Hi, I'd like to know the price and details of the KALLAH printer + billing app combo.",
+      "poster": ""
     },
     {
       "label": "KALLAH POS",
@@ -40,7 +41,8 @@
       "cta": "Explore KALLAH",
       "image": "assets/pos.svg",
       "theme": "peach",
-      "url": "whatsapp:Hi, I would like a KALLAH POS demo for my shop."
+      "url": "whatsapp:Hi, I would like a KALLAH POS demo for my shop.",
+      "poster": ""
     },
     {
       "label": "BUSINESS INTELLIGENCE",
@@ -50,7 +52,8 @@
       "cta": "Discuss a dashboard",
       "image": "assets/reports.svg",
       "theme": "blue",
-      "url": "whatsapp:Hi, I am interested in a custom sales dashboard."
+      "url": "whatsapp:Hi, I am interested in a custom sales dashboard.",
+      "poster": ""
     },
     {
       "label": "WORKFLOW AUTOMATION",
@@ -60,7 +63,8 @@
       "cta": "Plan my workflow",
       "image": "assets/flow.svg",
       "theme": "lilac",
-      "url": "whatsapp:Hi, I want to automate a business process."
+      "url": "whatsapp:Hi, I want to automate a business process.",
+      "poster": ""
     },
     {
       "label": "DNA TECHY TOOLS",
@@ -70,7 +74,8 @@
       "cta": "Open free tools",
       "image": "assets/tools.svg",
       "theme": "gold",
-      "url": "https://tools.dnatechy.com/"
+      "url": "https://tools.dnatechy.com/",
+      "poster": ""
     }
   ],
   "links": [
@@ -112,5 +117,11 @@
       "hi": "",
       "en": ""
     }
+  ],
+  "photo": "assets/logo.webp",
+  "extraPhones": [],
+  "extraEmails": [],
+  "websites": [
+    "https://dnatechy.com/"
   ]
 }

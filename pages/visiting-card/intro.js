@@ -1,35 +1,39 @@
 async function launch(c){
  const list=await (await fetch(base+'languages.json',{cache:'no-store'})).json();
  const url=new URL(location.href),requested=url.searchParams.get('lang');
- const row=list.find(r=>r[0]===requested)||list[0],lang=row[0],t=Object.assign([...list.find(r=>r[0]==='en')],row);
+ const row=list.find(r=>r[0]===requested)||list[0],mother=row[0],lang=url.searchParams.get("read")==="en"?"en":mother,t=Object.assign([...list.find(r=>r[0]==='en')],list.find(r=>r[0]===lang));
  document.documentElement.lang=lang;
  const dlg=document.createElement('dialog');
  dlg.innerHTML='<b>வணக்கம் · नमस्ते · Welcome</b><h2>Choose your mother tongue</h2><p>We respect every mother tongue in India.</p><select aria-label="Language"></select><button class="pill">Continue →</button>';
  document.body.append(dlg);
  const sel=dlg.querySelector('select');
  list.forEach(r=>sel.add(new Option(r[1]+' · '+r[0],r[0])));
- sel.value=lang;
- function set(l){url.searchParams.set('lang',l);history.replaceState(null,'',url);dlg.close();if(l!==lang)location.reload()}
+ sel.value=mother;
+ const choice=document.createElement('label');
+ choice.innerHTML='<input type="checkbox"> Read in English';
+ choice.firstChild.checked=url.searchParams.get('read')==='en';
+ sel.after(choice);
+ function set(l){url.searchParams.set('lang',l);if(choice.firstChild.checked)url.searchParams.set('read','en');else url.searchParams.delete('read');history.replaceState(null,'',url);dlg.close();if(l!==mother||(choice.firstChild.checked?"en":l)!==lang)location.reload();else invite()}
  dlg.querySelector('button').onclick=()=>set(sel.value);
- dlg.oncancel=e=>{e.preventDefault();set(lang)};
+ dlg.oncancel=e=>{e.preventDefault();set(mother)};
  if(!requested||requested!==lang)dlg.showModal();
  const v=document.createElement('section');v.id='cinema';
  v.innerHTML='<div class="vtop"><button id="language"></button><span id="position"></span><button id="back" aria-label="Previous video">←</button><button id="forward" aria-label="Next video">→</button></div><div id="stage"></div><div id="topics"></div>';
  $('show').before(v);
  $('language').textContent='◎  '+t[1]+' ⌄';$('language').onclick=()=>dlg.showModal();
- c.shareLink=new URL(c.shareLink).origin+'/visiting-card?lang='+lang;
+ c.shareLink=new URL(c.shareLink).origin+'/visiting-card?lang='+mother+(choice.firstChild.checked?'&read=en':'');
  const items=c.videos;
  let k=0,clock;
  const stop=()=>{clearInterval(clock);window.speechSynthesis?.cancel()};
  function scene(n){
   stop();k=(n+items.length)%items.length;
-  const entry=items[k],link=entry[lang]||entry.default||'';
+  const entry=items[k],link=entry[mother]||entry.default||'';
   const stage=$('stage');stage.replaceChildren();
   $('position').textContent=(k+1)+' / '+items.length;
   const id=link.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
   if(id){
    const frame=document.createElement('iframe');frame.title=c.brand;
-   frame.src='https://www.youtube-nocookie.com/embed/'+id[1]+'?playsinline=1&hl='+lang+'&cc_lang_pref='+lang+'&cc_load_policy=1';
+   frame.src='https://www.youtube-nocookie.com/embed/'+id[1]+'?playsinline=1&hl='+mother+'&cc_lang_pref='+mother+'&cc_load_policy=1';
    frame.allowFullscreen=true;stage.append(frame);return;
   }
   if(link.endsWith('.mp4')){
@@ -61,7 +65,7 @@ async function launch(c){
   c.slides.forEach((s,i)=>{if(t[7+i])s.category=s.title=t[7+i];s.description=details[lang]?.[i]||t[3];s.cta=i===4?t[11]:t[4];if(s.url.startsWith('whatsapp:'))s.url='whatsapp:'+t[2]+'! '+s.category});
  }
  c.slides.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.category;b.onclick=()=>{$('dots').children[i].click();$('show').scrollIntoView()};$('topics').append(b)});
- scene(0);start(c);
+ scene(0);start(c);const invite=upgrade(c,lang,dlg,row);if(!dlg.open)invite();
  const w=document.createElement('dialog');document.body.append(w);
  w.innerHTML='<button id="exitWA" aria-label="Close">×</button><h2>WhatsApp</h2><a class="pill" id="normal">WhatsApp ↗</a><a id="browserWA">WhatsApp Web ↗</a><button id="copyWA"></button>';
  $('exitWA').onclick=()=>w.close();
