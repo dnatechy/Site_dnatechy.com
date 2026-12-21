@@ -28,7 +28,7 @@
       "title": "Bill anywhere.\nPrint in seconds.",
       "description": "Create a bill on your Android phone and hand over a printed receipt, even when the internet drops.",
       "cta": "Ask about the combo",
-      "image": "assets/combo.svg",
+      "image": "src/assets/images/kallah_bill_printer_1797870678252.jpg",
       "theme": "mint",
       "url": "whatsapp:Hi, I'd like to know the price and details of the KALLAH printer + billing app combo.",
       "poster": ""
@@ -39,7 +39,7 @@
       "title": "From checkout\nto closing time.",
       "description": "Ring up orders, follow stock levels and review daily sales in one place.",
       "cta": "Explore KALLAH",
-      "image": "assets/pos.svg",
+      "image": "src/assets/images/kallah_pos_counter_1797870677239.jpg",
       "theme": "peach",
       "url": "whatsapp:Hi, I would like a KALLAH POS demo for my shop.",
       "poster": ""
@@ -50,7 +50,7 @@
       "title": "Your numbers.\nOne clear view.",
       "description": "Compare sales, track trends and spot your busiest days with a dashboard built around your business.",
       "cta": "Discuss a dashboard",
-      "image": "assets/reports.svg",
+      "image": "src/assets/images/bi_sales_dashboard_1797870678190.jpg",
       "theme": "blue",
       "url": "whatsapp:Hi, I am interested in a custom sales dashboard.",
       "poster": ""
@@ -61,7 +61,7 @@
       "title": "Less retyping.\nMore time.",
       "description": "Turn repeated spreadsheet work into a flow that collects orders, updates records and prepares reports.",
       "cta": "Plan my workflow",
-      "image": "assets/flow.svg",
+      "image": "src/assets/images/workflow_automation_studio_1797870678555.jpg",
       "theme": "lilac",
       "url": "whatsapp:Hi, I want to automate a business process.",
       "poster": ""
@@ -72,7 +72,7 @@
       "title": "Everyday tools.\nOne click away.",
       "description": "Convert files, resize images and finish everyday tasks straight from your browser.",
       "cta": "Open free tools",
-      "image": "assets/tools.svg",
+      "image": "src/assets/images/dnatechy_web_tools_1797870680572.jpg",
       "theme": "gold",
       "url": "https://tools.dnatechy.com/",
       "poster": ""

@@ -1,19 +1,8 @@
-# DnA Techy showcase
+# DnA Techy visiting card
 
-QR URL https://dnatechy.com/visiting-card
-Alternate URL https://dnatechy.com/visiting
+Production uses /visiting-card and /visiting via the existing .htaccess rules. Edit card.json and languages.json in this folder. The static files are built for /pages/visiting-card/. Use the Public branch with ~/bin/deploy-dnatechy-com. Keep count.php installed manually in this folder on hosting. The static deploy skips PHP and dot directories. The private counter remains in ~/private/card/stats.json. It records requests, not confirmed imports.
 
-## Change details
+Use phone, whatsapp, extraPhones, extraEmails, websites, photo, links, videos, slides, interval and popup in card.json. Use relative assets/example.webp or HTTPS. Video entries accept language codes and default. Set poster for a custom rail graphic. The gold entry points to the tools site. Use ?lang=ta&read=en. Verify social accounts before printing.
 
-Edit card.json. Keep it valid UTF-8 JSON. This file is public. Do not put credentials here. Use +91 followed by ten digits for phone, country code and digits for whatsapp. The vCard includes the brand, email, phone and shareLink. Fill channel and links with HTTPS URLs. Leave unknown URLs empty to hide the links. The welcome message appears once per tab. Set popup.enabled to false to disable.
-
-## Add a banner
-
-1. Put the poster in assets with a new filename like bakery.webp. Use a small WebP, JPG or PNG. The included SVG graphics are illustrations, and sales numbers are examples.
-2. Copy one slides entry. Change image to assets/bakery.webp, category to the short tile name, and url to a full HTTPS address or whatsapp: followed by the enquiry. Keep title and cta meaningful for screen readers.
-3. Set fullPoster to true for artwork with text already printed on it. Default artwork sits beside the title, description and cta. Themes are mint, peach, blue, lilac and gold. The interval is milliseconds. Both sliders use the same ordered array.
-4. Reload the page. Check the destination on mobile and desktop before printing.
-
-## Hosting
-
-Public branch deploys via ~/bin/deploy-dnatechy-com. Live path /home/dnatechy/public_html/pages/visiting-card. Shortcut /home/dnatechy/dnatechy.com/pages/visiting-card points to that directory. Editing live files affects production immediately. Direct edits do not update Git. Preserve local changes in Public before the next deploy. The existing deploy guard stops for manual changes or collisions. Back up edits and reconcile with the last managed version before redeploying. Do not run sync-dnatechy-com for this page. The route is in public_html/.htaccess before WordPress. Markdown stays in Git.
+## Rebuild
+Copy card.json, languages.json, count.php and assets/{logo,calling-card}.webp into .app/public retaining the assets folder. From .app run npm ci --legacy-peer-deps and npm run build using Node 24. Copy dist contents to this directory. Preserve other hosting assets. Avoid overwriting direct edits. Test downloads, language links and mobile layout. Revert the release commit to roll back and restore the previous entry point.

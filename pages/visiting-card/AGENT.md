@@ -1,3 +1,1 @@
-# Visiting card
-
-Keep both QR routes stable and maintain the standalone HTML, CSS, JS and JSON under pages/visiting-card. Keep assets local. Use JSON for product copy, links and contact details. Never show a preview badge, publish fake social accounts or label example revenue as real. Preserve explicit send, contact import confirmation, keyboard controls, touch, pause and reduced motion. Do not auto-send or auto-save. Check for direct hosting edits before deployment. Avoid unrelated changes to other branches, WordPress or dnatechy.in. Verify homepage, both QR routes, artwork, slide destinations and phone widths. See README.md.
+Keep both QR routes stable. Edit .app source and rebuild as described in README.md. Never deploy source, secrets or server logs. Preserve language selection, local JSON, vCard, explicit WhatsApp chooser and private download counter. Do not change unrelated domains.
