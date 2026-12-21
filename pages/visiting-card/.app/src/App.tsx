@@ -101,6 +101,29 @@ function getChannelBadgeStyle(kind: SocialChannel['kind']): string {
   }
 }
 
+const reminderKey = 'dnatechy.vcf.remindAfter';
+const downloadedKey = 'dnatechy.vcf.downloaded';
+
+function rememberContactAction(downloaded: boolean) {
+  for (const area of ['localStorage', 'sessionStorage'] as const) {
+    try {
+      if (downloaded) window[area].setItem(downloadedKey, '1');
+      else window[area].setItem(reminderKey, String(Date.now() + 24 * 60 * 60 * 1000));
+      return;
+    } catch { /* Fall back to session storage if persistent storage is unavailable. */ }
+  }
+}
+
+function reminderDue() {
+  for (const area of ['localStorage', 'sessionStorage'] as const) {
+    try {
+      const storage = window[area];
+      if (storage.getItem(downloadedKey) || Number(storage.getItem(reminderKey)) > Date.now()) return false;
+    } catch { /* Storage may be blocked. */ }
+  }
+  return true;
+}
+
 export default function App() {
   const initial = useMemo(() => readInitialLanguageState(), []);
   const [motherLangCode, setMotherLangCode] = useState(initial.mother);
@@ -109,9 +132,22 @@ export default function App() {
 
   // Exact 2-step arrival flow:
   // 1) If ?lang= is missing -> WelcomeLanguageModal
-  // 2) After language choice (or immediately if ?lang= was set) -> SaveContactModal
+  // 2) After language choice (or immediately if ?lang= was set) -> SaveContactModal if due
   const [welcomeLangOpen, setWelcomeLangOpen] = useState(!initial.hasExplicitLang);
-  const [saveModalOpen, setSaveModalOpen] = useState(initial.hasExplicitLang);
+  const [saveModalOpen, setSaveModalOpen] = useState(() => initial.hasExplicitLang && reminderDue());
+  const deferContact = useCallback(() => {
+    rememberContactAction(false);
+    setSaveModalOpen(false);
+  }, []);
+  useEffect(() => {
+    const sync = () => { if (!reminderDue()) setSaveModalOpen(false); };
+    window.addEventListener('storage', sync);
+    window.addEventListener('pageshow', sync);
+    return () => {
+      window.removeEventListener('storage', sync);
+      window.removeEventListener('pageshow', sync);
+    };
+  }, []);
   const [isPreparingVCard, setIsPreparingVCard] = useState(false);
   const [whatsAppMessage, setWhatsAppMessage] = useState<string | null>(null);
   const [welcomeCardVisible, setWelcomeCardVisible] = useState(false);
@@ -223,7 +259,7 @@ export default function App() {
       setContentLangCode(nextContent);
       syncUrlParams(nextMother, nextContent);
       setWelcomeLangOpen(false);
-      setSaveModalOpen(true);
+      setSaveModalOpen(reminderDue());
     },
     [syncUrlParams],
   );
@@ -277,6 +313,7 @@ export default function App() {
       a.download = 'DnA-Techy.vcf';
       document.body.appendChild(a);
       a.click();
+      rememberContactAction(true);
       void fetch("/pages/visiting-card/count.php",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"vcard",keepalive:true}).catch(()=>{});
       a.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 1500);
@@ -296,9 +333,9 @@ export default function App() {
     document.body.appendChild(a);
     a.click();
     a.remove();
-    setSaveModalOpen(false);
+    deferContact();
     showToast('Calling card downloaded.');
-  }, [showToast]);
+  }, [showToast, deferContact]);
 
   const handleProductAction = useCallback((slide: ProductSlide) => {
     if (slide.isWhatsApp) {
@@ -450,7 +487,7 @@ export default function App() {
       {/* Step 2: Save Contact Modal (5-step Android & iOS guide + 100% safe note) */}
       <SaveContactModal
         open={saveModalOpen}
-        onClose={() => setSaveModalOpen(false)}
+        onClose={deferContact}
         ui={ui}
         isPreparingVCard={isPreparingVCard}
         onDownloadVCard={handleDownloadVCard}
